@@ -62,6 +62,15 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material3)
             implementation(compose.materialIconsExtended)
+            implementation(compose.components.resources)
         }
+    }
+}
+
+// Bundle the Arabic font files (KFQC Uthmanic Hafs + IndoPak) as common
+// Compose resources so every platform ships them from one place.
+compose {
+    resources {
+        packageOfResClass = "fi.mazhar.dhikr.ui.resources"
     }
 }

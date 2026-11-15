@@ -71,6 +71,7 @@ object SavedStateCodec {
                 state.settings.sharedGoalEnabled,
                 state.settings.laIlaTarget100,
                 state.lastOpenedRoutine?.name ?: "",
+                state.settings.arabicFont.name,
             ).joinToString(SEP),
         )
         for (entry in state.targetOverrides.entries.sortedBy { it.key }) {
@@ -148,8 +149,13 @@ object SavedStateCodec {
                     }
                 }
                 "S" -> if (f.size >= 11) runCatching {
+                    // f[11] (arabicFont) is optional so pre-font-setting files keep decoding.
+                    val arabicFont = f.getOrNull(11)
+                        ?.let { name -> runCatching { ArabicFont.valueOf(name) }.getOrNull() }
+                        ?: ArabicFont.KFQC
                     settings = Settings(
                         theme = AppTheme.valueOf(f[1]),
+                        arabicFont = arabicFont,
                         arabicFontScale = f[2].toFloat(),
                         showTransliteration = f[3].toBoolean(),
                         showTranslation = f[4].toBoolean(),

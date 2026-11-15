@@ -95,20 +95,10 @@ fun ReaderScreen(model: AppModel, routineId: RoutineId, order: Int, modifier: Mo
         ) {
             Spacer(Modifier.height(8.dp))
 
-            if (!routineId.isPersonal) {
-                Text(
-                    entry.dhikr.arabicTitle ?: entry.dhikr.title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(12.dp))
-            }
-
             if (hasArabic) {
                 Text(
                     entry.dhikr.arabic,
-                    style = arabicTextStyle(settings.arabicFontScale).copy(
+                    style = arabicTextStyle(settings).copy(
                         textDirection = TextDirection.Content,
                         color = MaterialTheme.colorScheme.onBackground,
                     ),

@@ -10,6 +10,7 @@ class CodecTest {
     private val full = SavedState(
         settings = Settings(
             theme = AppTheme.DARK,
+            arabicFont = ArabicFont.INDOPAK,
             arabicFontScale = 1.4f,
             showTransliteration = true,
             showTranslation = false,
@@ -66,6 +67,26 @@ class CodecTest {
     fun decode_emptyState() {
         val decoded = SavedStateCodec.decode(SavedStateCodec.encode(SavedState()))
         assertEquals(SavedState(), decoded)
+    }
+
+    @Test
+    fun decode_settingsLineWithoutArabicFont_defaultsToKfqc() {
+        // A pre-arabicFont settings line (11 fields) must still decode.
+        val legacy = SavedStateCodec.encode(full.copy(settings = full.settings.copy(arabicFont = ArabicFont.KFQC)))
+            .lineSequence()
+            .first { it.startsWith("S|") }
+            .split("|")
+            .take(11)
+            .joinToString("|")
+        val decoded = SavedStateCodec.decode("DHIKR_STATE_V1\n$legacy\n")
+        assertEquals(ArabicFont.KFQC, decoded?.settings?.arabicFont)
+    }
+
+    @Test
+    fun decode_unknownArabicFont_defaultsToKfqc() {
+        val encoded = SavedStateCodec.encode(full).replace("INDOPAK", "FUTURE_FONT")
+        val decoded = SavedStateCodec.decode(encoded)
+        assertEquals(full.copy(settings = full.settings.copy(arabicFont = ArabicFont.KFQC)), decoded)
     }
 
     @Test

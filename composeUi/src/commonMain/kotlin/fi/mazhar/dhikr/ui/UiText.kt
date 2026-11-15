@@ -89,6 +89,7 @@ interface UiText {
     val aboutFoot: String
 
     fun arabicFontSize(percent: Int): String
+    val arabicFont: String
     fun homeProgress(completed: Int, total: Int, repetitions: Int, streak: Int): String
     fun continueRoutine(title: String): String
     fun entriesDone(completed: Int, total: Int): String
@@ -189,6 +190,7 @@ private object EnglishUi : UiText {
     override val aboutFoot = "Offline only · No account needed\nQur'anic text: Tanzil-verified uthmani script via quran.com"
 
     override fun arabicFontSize(percent: Int) = "Arabic font size — $percent%"
+    override val arabicFont = "Arabic font — KFQC or Indopak script"
     override fun homeProgress(completed: Int, total: Int, repetitions: Int, streak: Int): String {
         val base = "$completed of $total entries · $repetitions repetitions"
         return if (streak > 0) "$base · $streak-day streak" else base
@@ -289,6 +291,7 @@ private object BanglaUi : UiText {
     override val aboutFoot = "শুধু অফলাইন · কোনো অ্যাকাউন্ট লাগে না\nকুরআনের পাঠ: কুরআন.কম-এর মাধ্যমে তানযীল-যাচাইকৃত উসমানী লিপি"
 
     override fun arabicFontSize(percent: Int) = "আরবি হরফের আকার — $percent%"
+    override val arabicFont = "আরবি ফন্ট — কিএফকিউসি বা ইন্দোপাক লিপি"
     override fun homeProgress(completed: Int, total: Int, repetitions: Int, streak: Int): String {
         val base = "$total টির মধ্যে $completed টি · $repetitions বার"
         return if (streak > 0) "$base · $streak দিনের ধারা" else base

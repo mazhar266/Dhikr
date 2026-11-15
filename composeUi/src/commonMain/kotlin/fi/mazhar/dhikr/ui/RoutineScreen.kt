@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import fi.mazhar.dhikr.ArabicFont
 import fi.mazhar.dhikr.DhikrCategory
 import fi.mazhar.dhikr.EntryUiState
 import fi.mazhar.dhikr.RoutineId
@@ -151,6 +152,7 @@ fun RoutineScreen(model: AppModel, routineId: RoutineId, modifier: Modifier = Mo
                     } else {
                         null
                     },
+                    arabicFont = settings.arabicFont,
                     text = text,
                     onEdit = if (personal != null) ({ editingOrder = entry.key.order }) else null,
                 ) { model.openReader(routineId, entry.key.order) }
@@ -165,6 +167,7 @@ private fun EntryRow(
     entry: EntryUiState,
     title: String,
     pronunciation: String?,
+    arabicFont: ArabicFont,
     text: UiText,
     onEdit: (() -> Unit)?,
     onClick: () -> Unit,
@@ -205,6 +208,7 @@ private fun EntryRow(
                     Text(
                         if (isQuran) entry.dhikr.arabicTitle.orEmpty() else entry.dhikr.arabic,
                         style = MaterialTheme.typography.bodyMedium.copy(
+                            fontFamily = arabicFontFamily(arabicFont),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textDirection = TextDirection.Content,
                         ),

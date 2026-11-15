@@ -8,10 +8,16 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import fi.mazhar.dhikr.AppTheme
+import fi.mazhar.dhikr.ArabicFont
 import fi.mazhar.dhikr.Settings
+import fi.mazhar.dhikr.ui.resources.Res
+import fi.mazhar.dhikr.ui.resources.indopak
+import fi.mazhar.dhikr.ui.resources.kfqc_uthmanic_hafs
+import org.jetbrains.compose.resources.Font
 
 // Soft ivory with muted emerald and restrained gold accents.
 private val LightColors = lightColorScheme(
@@ -147,11 +153,19 @@ private val AppTypography = Typography().run {
     )
 }
 
-/** Large, readable Arabic style; [scale] comes from Settings (0.8–1.6). */
+/** The bundled Arabic typeface selected in Settings (KFQC Uthmanic Hafs or IndoPak). */
 @Composable
-fun arabicTextStyle(scale: Float): TextStyle = TextStyle(
-    fontSize = (26 * scale).sp,
-    lineHeight = (46 * scale).sp,
+fun arabicFontFamily(arabicFont: ArabicFont): FontFamily = when (arabicFont) {
+    ArabicFont.KFQC -> FontFamily(Font(Res.font.kfqc_uthmanic_hafs))
+    ArabicFont.INDOPAK -> FontFamily(Font(Res.font.indopak))
+}
+
+/** Large, readable Arabic style; [settings] supplies the font choice and scale (0.8–1.6). */
+@Composable
+fun arabicTextStyle(settings: Settings): TextStyle = TextStyle(
+    fontFamily = arabicFontFamily(settings.arabicFont),
+    fontSize = (26 * settings.arabicFontScale).sp,
+    lineHeight = (46 * settings.arabicFontScale).sp,
     fontWeight = FontWeight.Medium,
 )
 

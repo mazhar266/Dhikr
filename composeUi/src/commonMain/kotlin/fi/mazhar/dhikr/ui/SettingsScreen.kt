@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import fi.mazhar.dhikr.AppTheme
+import fi.mazhar.dhikr.ArabicFont
 import fi.mazhar.dhikr.TranslationLanguage
 import kotlinx.coroutines.launch
 
@@ -78,6 +79,21 @@ fun SettingsScreen(model: AppModel, modifier: Modifier = Modifier) {
                         }
                     }
                     Spacer(Modifier.height(12.dp))
+                    Text(text.arabicFont, style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(6.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(
+                            ArabicFont.KFQC to "KFQC",
+                            ArabicFont.INDOPAK to "Indopak",
+                        ).forEach { (font, label) ->
+                            FilterChip(
+                                selected = settings.arabicFont == font,
+                                onClick = { model.updateSettings { it.copy(arabicFont = font) } },
+                                label = { Text(label) },
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
                     Text(
                         text.arabicFontSize((settings.arabicFontScale * 100).toInt()),
                         style = MaterialTheme.typography.bodyMedium,
@@ -94,7 +110,7 @@ fun SettingsScreen(model: AppModel, modifier: Modifier = Modifier) {
                     )
                     Text(
                         "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-                        style = arabicTextStyle(settings.arabicFontScale).copy(
+                        style = arabicTextStyle(settings).copy(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                     )

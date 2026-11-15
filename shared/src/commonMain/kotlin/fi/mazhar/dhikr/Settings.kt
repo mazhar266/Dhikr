@@ -15,12 +15,25 @@ enum class AppTheme {
 enum class TranslationLanguage { ENGLISH, BENGALI }
 
 /**
+ * Typeface for Arabic dhikr text. Both fonts ship with the app; the choice is
+ * purely stylistic (mushaf script tradition).
+ */
+enum class ArabicFont {
+    /** King Fahd Quran Complex (KFGQPC) Uthmanic Hafs — Madinah mushaf style. */
+    KFQC,
+
+    /** Indo-Pak 13-line mushaf style. */
+    INDOPAK,
+}
+
+/**
  * User settings. Persisted locally. Defaults reflect the "calm, simple"
  * design brief: light/system theme, show translation and pronunciation,
  * haptics on, auto-advance off, and daily reset at local midnight.
  */
 data class Settings(
     val theme: AppTheme = AppTheme.SYSTEM,
+    val arabicFont: ArabicFont = ArabicFont.KFQC,
     val arabicFontScale: Float = 1.0f,
     val showTransliteration: Boolean = true,
     val showTranslation: Boolean = true,
