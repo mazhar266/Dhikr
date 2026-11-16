@@ -7,7 +7,10 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -16,7 +19,7 @@ import fi.mazhar.dhikr.ArabicFont
 import fi.mazhar.dhikr.Settings
 import fi.mazhar.dhikr.ui.resources.Res
 import fi.mazhar.dhikr.ui.resources.indopak
-import fi.mazhar.dhikr.ui.resources.kfqc_uthmanic_hafs
+import fi.mazhar.dhikr.ui.resources.madina
 import org.jetbrains.compose.resources.Font
 
 // Soft ivory with muted emerald and restrained gold accents.
@@ -153,11 +156,24 @@ private val AppTypography = Typography().run {
     )
 }
 
-/** The bundled Arabic typeface selected in Settings (KFQC Uthmanic Hafs or IndoPak). */
+/** The bundled Arabic typeface selected in Settings (DigitalKhatt Madina or IndoPak). */
 @Composable
 fun arabicFontFamily(arabicFont: ArabicFont): FontFamily = when (arabicFont) {
-    ArabicFont.KFQC -> FontFamily(Font(Res.font.kfqc_uthmanic_hafs))
+    ArabicFont.KFQC -> FontFamily(Font(Res.font.madina))
     ArabicFont.INDOPAK -> FontFamily(Font(Res.font.indopak))
+}
+
+/** Madina omits prose punctuation. Use system glyphs for commas and periods. */
+internal fun arabicDisplayText(text: String, font: ArabicFont): AnnotatedString {
+    if (font != ArabicFont.KFQC) return AnnotatedString(text)
+
+    return buildAnnotatedString {
+        append(text)
+        val punctuationStyle = SpanStyle(fontFamily = FontFamily.Default)
+        text.forEachIndexed { index, character ->
+            if (character == '،' || character == ',' || character == '.') addStyle(punctuationStyle, index, index + 1)
+        }
+    }
 }
 
 /** Large, readable Arabic style; [settings] supplies the font choice and scale (0.8–1.6). */

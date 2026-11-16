@@ -206,7 +206,10 @@ private fun EntryRow(
                 }
                 if (!personal) {
                     Text(
-                        if (isQuran) entry.dhikr.arabicTitle.orEmpty() else entry.dhikr.arabic,
+                        arabicDisplayText(
+                            if (isQuran) entry.dhikr.arabicTitle.orEmpty() else entry.dhikr.arabic,
+                            arabicFont,
+                        ),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontFamily = arabicFontFamily(arabicFont),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

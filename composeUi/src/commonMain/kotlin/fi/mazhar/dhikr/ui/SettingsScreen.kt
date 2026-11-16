@@ -83,7 +83,7 @@ fun SettingsScreen(model: AppModel, modifier: Modifier = Modifier) {
                     Spacer(Modifier.height(6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(
-                            ArabicFont.KFQC to "KFQC",
+                            ArabicFont.KFQC to "Madina",
                             ArabicFont.INDOPAK to "Indopak",
                         ).forEach { (font, label) ->
                             FilterChip(

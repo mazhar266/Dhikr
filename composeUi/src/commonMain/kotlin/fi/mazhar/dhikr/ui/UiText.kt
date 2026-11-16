@@ -190,7 +190,7 @@ private object EnglishUi : UiText {
     override val aboutFoot = "Offline only · No account needed\nQur'anic text: Tanzil-verified uthmani script via quran.com"
 
     override fun arabicFontSize(percent: Int) = "Arabic font size — $percent%"
-    override val arabicFont = "Arabic font — KFQC or Indopak script"
+    override val arabicFont = "Arabic font — Madina or IndoPak script"
     override fun homeProgress(completed: Int, total: Int, repetitions: Int, streak: Int): String {
         val base = "$completed of $total entries · $repetitions repetitions"
         return if (streak > 0) "$base · $streak-day streak" else base

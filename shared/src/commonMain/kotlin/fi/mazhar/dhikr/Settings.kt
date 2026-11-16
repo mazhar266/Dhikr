@@ -19,7 +19,7 @@ enum class TranslationLanguage { ENGLISH, BENGALI }
  * purely stylistic (mushaf script tradition).
  */
 enum class ArabicFont {
-    /** King Fahd Quran Complex (KFGQPC) Uthmanic Hafs — Madinah mushaf style. */
+    /** DigitalKhatt Madina. The KFQC identifier keeps existing settings compatible. */
     KFQC,
 
     /** Indo-Pak 13-line mushaf style. */

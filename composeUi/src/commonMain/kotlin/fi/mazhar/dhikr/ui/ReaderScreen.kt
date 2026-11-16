@@ -97,7 +97,7 @@ fun ReaderScreen(model: AppModel, routineId: RoutineId, order: Int, modifier: Mo
 
             if (hasArabic) {
                 Text(
-                    entry.dhikr.arabic,
+                    arabicDisplayText(entry.dhikr.arabic, settings.arabicFont),
                     style = arabicTextStyle(settings).copy(
                         textDirection = TextDirection.Content,
                         color = MaterialTheme.colorScheme.onBackground,
