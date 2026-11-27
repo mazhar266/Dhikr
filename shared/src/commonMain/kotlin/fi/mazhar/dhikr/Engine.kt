@@ -57,15 +57,10 @@ object DhikrEngine {
 
     // ------------------------------------------------------------ entry view
 
-    fun effectiveEntries(routine: RoutineDefinition, settings: Settings): List<RoutineEntry> =
-        if (routine.id == RoutineId.ASR && settings.laIlaTarget100) {
-            routine.entries.filterNot { it.dhikrId == Routines.TAHLIL_ID }
-        } else routine.entries
-
     fun targetFor(entry: RoutineEntry, state: SavedState): Int {
         if (entry.key.routineId.isPersonal) return entry.target
         if (entry.dhikrId == Routines.TAHLIL_ID) {
-            return if (entry.key.routineId == RoutineId.FAJR && state.settings.laIlaTarget100) 100 else 10
+            return if (state.settings.laIlaTarget100) 100 else entry.target
         }
         state.targetOverrides[entry.key.toString()]?.let { return it }
         return entry.target
@@ -75,10 +70,9 @@ object DhikrEngine {
         state.progress.firstOrNull { it.dayKey == dayKey && it.routineKey == key }
 
     fun entryState(state: SavedState, routine: RoutineDefinition, dayKey: String): List<EntryUiState> {
-        val settings = state.settings
         val personalDhikrs = state.personalRoutines.firstOrNull { it.id == routine.id }
             ?.entries?.associateBy { it.id }.orEmpty()
-        return effectiveEntries(routine, settings).mapIndexed { index, entry ->
+        return routine.entries.mapIndexed { index, entry ->
             val dhikr = DhikrCatalog.byId(entry.dhikrId)
                 ?: personalDhikrs[entry.dhikrId]?.asDhikr()
                 ?: error("Catalog missing dhikr '${entry.dhikrId}' (entry ${entry.key})")
@@ -126,8 +120,7 @@ object DhikrEngine {
 
     fun increment(state: SavedState, key: RoutineKey, dayKey: String, nowMillis: Long): SavedState {
         val routine = routineDefinition(state, key.routineId) ?: return state
-        val entry = effectiveEntries(routine, state.settings)
-            .firstOrNull { it.key == key } ?: return state
+        val entry = routine.entries.firstOrNull { it.key == key } ?: return state
 
         val existing = progressFor(state, key, dayKey)
         val current = existing?.completedCount ?: 0
@@ -146,8 +139,7 @@ object DhikrEngine {
 
     fun decrement(state: SavedState, key: RoutineKey, dayKey: String): SavedState {
         val routine = routineDefinition(state, key.routineId) ?: return state
-        val entry = effectiveEntries(routine, state.settings)
-            .firstOrNull { it.key == key } ?: return state
+        val entry = routine.entries.firstOrNull { it.key == key } ?: return state
 
         val existing = progressFor(state, key, dayKey) ?: return state
         if (existing.completedCount <= 0) return state
@@ -163,8 +155,7 @@ object DhikrEngine {
     /** "Mark as Recited": fill a one-time recitation entry to its target. */
     fun markRecited(state: SavedState, key: RoutineKey, dayKey: String, nowMillis: Long): SavedState {
         val routine = routineDefinition(state, key.routineId) ?: return state
-        val entry = effectiveEntries(routine, state.settings)
-            .firstOrNull { it.key == key } ?: return state
+        val entry = routine.entries.firstOrNull { it.key == key } ?: return state
 
         val target = targetFor(entry, state)
         val existing = progressFor(state, key, dayKey)

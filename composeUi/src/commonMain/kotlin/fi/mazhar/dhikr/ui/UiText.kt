@@ -200,7 +200,7 @@ private object EnglishUi : UiText {
     override fun entryCount(completed: Int, total: Int, percent: String) = "$completed / $total entries · $percent"
     override fun entryPosition(position: Int) = "Entry $position"
     override fun remaining(title: String, count: Int) = "$title — $count remaining"
-    override val tahlilTargetDescription = "10× in Fajr and Asr, counted separately. 100× in Fajr only."
+    override val tahlilTargetDescription = "Choose 10 or 100 repetitions per prayer. Fajr and Asr have separate counts."
     override fun backupFailed(detail: String?) = "Backup failed: $detail"
     override fun restoreFailed(detail: String?) = "Restore failed: $detail"
 }
@@ -301,7 +301,7 @@ private object BanglaUi : UiText {
     override fun entryCount(completed: Int, total: Int, percent: String) = "$completed / $total টি · $percent"
     override fun entryPosition(position: Int) = "এন্ট্রি $position"
     override fun remaining(title: String, count: Int) = "$title — $count টি বাকি"
-    override val tahlilTargetDescription = "১০ বার ফজর ও আসরে আলাদাভাবে। ১০০ বার শুধু ফজরে।"
+    override val tahlilTargetDescription = "প্রতি ওয়াক্তের জন্য ১০ বা ১০০ বার বেছে নিন। ফজর ও আসরের গণনা আলাদা।"
     override fun backupFailed(detail: String?) = "ব্যাকআপ ব্যর্থ: $detail"
     override fun restoreFailed(detail: String?) = "পুনরুদ্ধার ব্যর্থ: $detail"
 }

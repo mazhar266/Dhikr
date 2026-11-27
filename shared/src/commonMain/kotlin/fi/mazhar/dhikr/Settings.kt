@@ -42,6 +42,6 @@ data class Settings(
     val autoAdvance: Boolean = false,
     /** Legacy backup field for the former shared tahlil goal. */
     val sharedGoalEnabled: Boolean = false,
-    /** 100 in Fajr only when true. Otherwise, 10 each in Fajr and Asr. */
+    /** Selects 100 repetitions per prayer when true, otherwise 10, for both Fajr and Asr. */
     val laIlaTarget100: Boolean = false,
 )

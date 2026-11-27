@@ -325,7 +325,7 @@ object DhikrCatalog {
                     grading = "Sahih",
                 ),
             ),
-            notes = "The personal setting selects 10× each in Fajr and Asr or 100× in Fajr only.",
+            notes = "The personal routine uses the selected target of 10 or 100 repetitions after each of Fajr and Asr.",
         ),
         Dhikr(
             id = "subhanallahi-wabihamdihi-100",

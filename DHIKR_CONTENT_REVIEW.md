@@ -61,8 +61,8 @@ for the days of Tashriq. The app uses that formula in the personal daily routine
 
 ## Routine-level notes
 
-- **Fajr (31 items) / Asr (29 or 30 items)**. The tahlil setting gives Fajr and Asr
-  separate 10× entries, or a single 100× entry in Fajr. Beneficial knowledge is Fajr-only.
+- **Fajr (31 items) / Asr (30 items)**. The selected tahlil target (10× or 100×)
+  applies to each prayer independently. Beneficial knowledge is Fajr-only.
 - **Dhuhr / Maghrib / Isha (5 items each)** and **Before Sleep (5 items)**: placements verified as
   noted in the tables above.
 - **Bangla**: every catalog entry has a Bengali title, a Bengali-script pronunciation

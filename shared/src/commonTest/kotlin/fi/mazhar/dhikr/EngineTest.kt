@@ -109,14 +109,6 @@ class EngineTest {
     }
 
     @Test
-    fun laIlaTarget_followsSetting() {
-        var state = SavedState()
-        assertEquals(10, entryState(state, RoutineId.FAJR, 24).target)
-        state = state.copy(settings = state.settings.copy(laIlaTarget100 = true))
-        assertEquals(100, entryState(state, RoutineId.FAJR, 24).target)
-    }
-
-    @Test
     fun tahlil_atTenHasIndependentCountsInBothPrayers() {
         var state = SavedState()
         assertEquals(10, entryState(state, RoutineId.FAJR, 24).target)
@@ -132,19 +124,31 @@ class EngineTest {
     }
 
     @Test
-    fun tahlil_atHundredOnlyAppearsInFajrAndKeepsAsrProgress() {
+    fun tahlil_atHundredKeepsIndependentProgressInBothPrayers() {
         val repo = DhikrRepository(InMemoryDhikrStore(), FixedClock(day))
-        repo.increment(fajrKey(24))
-        repo.increment(asrKey(24))
+        val fajr = fajrKey(24)
+        val asr = asrKey(24)
+        fun entry(key: RoutineKey) = repo.entriesOf(key.routineId).single { it.key == key }
+
+        repo.increment(fajr)
+        repeat(10) { repo.increment(asr) }
         repo.updateSettings { it.copy(laIlaTarget100 = true) }
 
-        assertEquals(100, repo.entriesOf(RoutineId.FAJR).first { it.key == fajrKey(24) }.target)
-        assertTrue(repo.entriesOf(RoutineId.ASR).none { it.key == asrKey(24) })
-        repo.increment(asrKey(24))
+        assertEquals(100, entry(fajr).target)
+        assertEquals(100, entry(asr).target)
+        assertEquals(10, entry(asr).count)
+        assertFalse(entry(asr).complete)
+        repeat(90) { repo.increment(asr) }
+        assertEquals(100, entry(asr).count)
+        assertTrue(entry(asr).complete)
+        assertEquals(1, entry(fajr).count)
+        assertFalse(entry(fajr).complete)
 
         repo.updateSettings { it.copy(laIlaTarget100 = false) }
-        assertEquals(1, repo.entriesOf(RoutineId.ASR).first { it.key == asrKey(24) }.count)
-        assertEquals(1, repo.entriesOf(RoutineId.FAJR).first { it.key == fajrKey(24) }.count)
+        assertEquals(10, entry(fajr).target)
+        assertEquals(10, entry(asr).target)
+        assertEquals(100, entry(asr).count)
+        assertEquals(1, entry(fajr).count)
     }
 
     @Test
