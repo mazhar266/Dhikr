@@ -149,7 +149,9 @@ fun ReaderScreen(model: AppModel, routineId: RoutineId, order: Int, modifier: Mo
 
             if (entry.dhikr.sourceRefs.isNotEmpty()) {
                 Text(
-                    entry.dhikr.sourceRefs.joinToString("\n") { "• " + it.reference },
+                    entry.dhikr.sourceRefs.joinToString("\n") { source ->
+                        listOfNotNull("• ${source.reference}", source.grading).joinToString("\n")
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -41,7 +41,7 @@ Verse numbering and diacritics are exactly as returned by the dataset; any accid
 | `hasbiyallahu` | Verified Qur’anic wording | Closing words of Al-Tawbah 9:129 | 7× personal | Abu Dawud 5081 attributes the morning/evening count to Abu al-Darda’. Al-Albani graded that report mawdu’ |
 | `audhu-kalimat-min-sharri` | Verified | Muslim 2708, 2710 | 3× user-configured | Verified contexts: stopping at a place (Muslim 2708), evening (Muslim 2710); after-prayer use user-configured |
 | `audhu-kalimat-shaytan` | Verified | Bukhari 3371 | 1× personal | The narration describes seeking protection for Al-Hasan and Al-Husain |
-| `audhu-kalimat-ghadab` | Reported wording | Tirmidhi 3528, hasan gharib per at-Tirmidhi and da’if per Darussalam | 1× personal | The narration gives this wording for alarm during sleep |
+| `audhu-kalimat-ghadab` | Verified wording, including وَعِقَابِهِ (“and His punishment”) | At-Tirmidhi graded the report ḥasan gharīb. The Darussalam edition grades it ḍaʿīf (weak). [Tirmidhi 3528](https://sunnah.com/tirmidhi:3528) | 1× personal | The report describes fright during sleep. Fajr/Asr placement is personal |
 | `astaghfirullah-rabbi` | User-provided wording | Personal combination | Once, for the third repetition | Fajr/Asr placement is personal |
 | `subhanallahi-adada-khalqihi` | Verified | Muslim 2726a | 3× | Morning reported in the hadith. Asr placement is personal |
 | `bismillah-la-yadurru` | Verified | Abu Dawud 5088; Tirmidhi 3601 (sahih) | 3× verified | Morning/evening: verified; after-prayer user-configured |

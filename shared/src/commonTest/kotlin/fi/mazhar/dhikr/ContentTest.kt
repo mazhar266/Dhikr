@@ -179,6 +179,6 @@ class ContentTest {
         val unverified = DhikrCatalog.all
             .filter { it.verification == VerificationStatus.NEEDS_VERIFICATION }
             .map { it.id }
-        assertEquals(listOf("ajirni-minan-nar", "audhu-kalimat-ghadab"), unverified)
+        assertEquals(listOf("ajirni-minan-nar"), unverified)
     }
 }
